@@ -129,7 +129,7 @@ def test_partial_reports_do_not_render_placeholder_citations():
     assert partial.scra is None
     assert partial.volpubpage is None
     assert partial == Report(publisher="SCRA")
-    assert partial != None  # noqa: E711
+    assert partial != None
 
 
 def test_official_gazette_qualifiers_require_official_gazette():

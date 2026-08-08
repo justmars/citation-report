@@ -20,7 +20,7 @@ class PublisherStyle(BaseModel):
     regex: str = Field(
         ...,
         title="Regular expression",
-        description=(  # noqa: E501
+        description=(
             "Extract various publisher styles, e.g. 'Phil.' or 'Phil. Report', 'SCRA'"
             " or 'S.C.R.A. All expressions eventually combined in `REPORT_PATTERN`."
         ),
@@ -115,3 +115,4 @@ def get_publisher_label(match: Match) -> str | None:
     for group_name, label in PUBLISHER_GROUP_LABELS:
         if match.group(group_name):
             return label
+    return None

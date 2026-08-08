@@ -1,42 +1,69 @@
 [project]
 name = "citation-report"
-version = "1.0.0"
+version = "1.0.1"
 description = "Regex formula of Philippine Supreme Court citations in report format, i.e. SCRA, PHIL, OFFG."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "citation-date >= 1.0.0",
+    "citation-date >= 1.0.1",
     "pydantic >= 2.13",
 ]
 
-# [tool.uv.sources]
-# citation-date = { path = "../citation-date", editable = true }
-
 [build-system]
-requires = ["uv_build>=0.11.28,<0.12"]
+requires = ["uv_build>=0.12.3,<0.13"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     # docs
-    "zensical >= 0.0.50",
+    "zensical >= 0.0.53",
     # notebook examples
-    "marimo >= 0.23.15",
+    "marimo >= 0.23.16",
     "polars >= 1.43",
     # testing
-    "pytest >= 9.1",
-    "pytest-cov >= 7.1",
+    "pre-commit >= 4.6.1",
+    "pyright >= 1.1.411",
+    "ruff >= 0.16.2, < 0.17",
+    "pytest >= 9.1.1",
+    "pytest-cov >= 7.1.0",
 ]
 
 [tool.pytest.ini_options]
 minversion = "9.1"
-addopts = "-ra -q --cov=citation_report --cov-branch --doctest-modules"
+addopts = "-ra -q --strict-config --strict-markers --cov=citation_report --doctest-modules"
 testpaths = ["tests", "src/citation_report"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+precision = 2
 
 [tool.ruff]
 line-length = 88
+required-version = ">=0.16.2,<0.17"
+target-version = "py314"
 
 [tool.ruff.lint]
-ignore = ["F401", "F403"]
-fixable = ["F", "E", "W", "I001"]
-select = ["F", "E", "W", "I001"]
+fixable = ["ALL"]
+select = ["B", "BLE", "C4", "E", "F", "I", "LOG", "RET", "RUF", "SIM", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/citation_report/__init__.py" = ["RUF022"] # Preserve legacy star-import order.
+"src/citation_report/main.py" = ["E501"] # Regex examples are kept readable.
+"tests/test_regressions.py" = ["E711"] # Polars expressions overload equality.
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.14"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+reportUnusedImport = false # Ruff owns import hygiene and package facades.
+reportMissingParameterType = false
+reportMissingTypeArgument = false
+reportUnknownArgumentType = false
+reportUnknownMemberType = false
+reportUnknownParameterType = false
+reportUnknownVariableType = false

@@ -4,6 +4,36 @@ icon: lucide/tags
 
 # Release Notes
 
+## 1.0.1 — 2026-08-08
+
+This maintenance release preserves the `1.0.0` parsing contract while making
+the package's public facade and release checks explicit.
+
+### Public API
+
+- The package now declares `citation_report.__all__`, preserving the existing
+  star-import order for the public modules, report model, normalization helper,
+  compiled report patterns, publisher models, and publisher-label helper.
+- A regression test locks that facade so future linting or import cleanup
+  cannot silently remove or reorder public exports.
+- Runtime annotations now use Python 3.14's native forward-reference behavior,
+  and `get_publisher_label()` explicitly returns `None` when no publisher group
+  matches. These are typing and clarity improvements; report extraction output
+  is unchanged.
+
+### Dependencies and Verification
+
+- The minimum `citation-date` dependency is raised to `1.0.1`.
+- The project adopts strict Pyright checks, a broader Ruff ruleset, warnings as
+  test errors, strict pytest configuration and markers, and a 90% branch
+  coverage floor.
+- The repository gate now checks formatting, linting, types, tests, the Marimo
+  notebook, strict documentation builds, lockfile freshness, wheel contents,
+  and an isolated import from the built wheel.
+- CI runs that complete repository gate on Python 3.14 with pinned checkout and
+  uv actions, read-only repository permissions, and registry-resolved locked
+  dependencies.
+
 ## 1.0.0 — 2026-07-19
 
 This release compares `1.0.0` with `0.2.0` at commit `02af311`, the last

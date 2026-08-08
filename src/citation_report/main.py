@@ -18,10 +18,7 @@ from .publisher import (
 def is_eq(a: str | None, b: str | None) -> bool:
     """Checks if string `a` is not None, string `b` is not None and both
     `a` and `b` are equal."""
-    if a and b:
-        if a.lower() == b.lower():
-            return True
-    return False
+    return bool(a and b and a.lower() == b.lower())
 
 
 def normalize_report_text(text: str) -> str:
@@ -206,7 +203,7 @@ class Report(BaseModel):
     @classmethod
     def extract_reports_with_spans(
         cls, text: str, *, text_is_normalized: bool = False
-    ) -> Iterator[tuple[tuple[int, int], "Report"]]:
+    ) -> Iterator[tuple[tuple[int, int], Report]]:
         """Extract complete reports together with their spans in ``text``.
 
         ``text_is_normalized`` lets callers that already use
@@ -245,7 +242,7 @@ class Report(BaseModel):
                 )
 
     @classmethod
-    def extract_reports(cls, text: str) -> Iterator["Report"]:
+    def extract_reports(cls, text: str) -> Iterator[Report]:
         """Given sample legalese `text`, extract all Supreme Court `Report` patterns.
 
         Examples:
@@ -326,7 +323,7 @@ class Report(BaseModel):
 
         Returns:
             list[str]: Unique report `volpubpage` strings found in the text
-        """  # noqa: E501
+        """
         unique: dict[str, str] = {}
         for report in cls.extract_reports(text):
             identity = report.qualified_volpubpage
