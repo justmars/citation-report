@@ -61,7 +61,9 @@ class Report(BaseModel):
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    publisher: str | None = Field(default=None, max_length=5)
+    publisher: str | None = Field(
+        default=None, max_length=max(map(len, PUBLISHER_LABELS))
+    )
     volume: str | None = Field(
         default=None,
         description="Can exceptionally include letters e.g. vol 1a",
@@ -87,7 +89,7 @@ class Report(BaseModel):
     )
 
     @field_validator("publisher")
-    def publisher_limited_to_phil_scra_offg(cls, v):
+    def publisher_is_recognized(cls, v):
         if v and v not in PUBLISHER_LABELS:
             raise ValueError(f"not allowed in options={PUBLISHER_LABELS}")
         return v
@@ -181,8 +183,10 @@ class Report(BaseModel):
         )
 
     @property
-    def volpubpage(self):
-        return self.phil or self.scra or self.offg
+    def volpubpage(self) -> str | None:
+        if self.has_complete_identity and self.publisher in PUBLISHER_LABELS:
+            return f"{self.volume} {self.publisher} {self.page}"
+        return None
 
     @property
     def qualified_offg(self) -> str | None:
@@ -198,7 +202,9 @@ class Report(BaseModel):
 
     @property
     def qualified_volpubpage(self) -> str | None:
-        return self.phil or self.scra or self.qualified_offg
+        if self.publisher == ReportOffg.label:
+            return self.qualified_offg
+        return self.volpubpage
 
     @classmethod
     def extract_reports_with_spans(

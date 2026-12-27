@@ -105,6 +105,38 @@ def test_documented_publisher_and_page_variants(raw, expected_page):
     assert report.page == expected_page
 
 
+@pytest.mark.parametrize(
+    "source, volume, page",
+    [
+        ("Condon v. Puno, 12 CA Rep. [2d] 670", "12", "670"),
+        ("Capay v. Villaluz, 16 CA Rep. [2d] 101", "16", "101"),
+    ],
+)
+def test_ca_report_second_series(source, volume, page):
+    citation = f"{volume} CA Rep. [2d] {page}"
+    assert (match := REPORT_PATTERN.search(source))
+    assert match.group("publisher") == "CA Rep. [2d]"
+    assert match.group("volpubpage") == citation
+
+    [((start, end), report)] = Report.extract_reports_with_spans(source)
+    assert source[start:end] == citation
+    assert report.volume == volume
+    assert report.publisher == "CA Rep. [2d]"
+    assert report.page == page
+    assert report.volpubpage == citation
+    assert Report.get_unique(f"{source}; {source}") == [citation]
+
+
+@pytest.mark.parametrize(
+    "publisher",
+    ["CA Rep.", "CA Rep. 2d", "CA Rep. [3d]", "CA Rep [2d]"],
+)
+def test_ca_report_requires_observed_series_and_punctuation(publisher):
+    assert REPORT_PATTERN.search(f"12 {publisher} 670") is None
+    with pytest.raises(ValidationError):
+        Report(publisher=publisher)
+
+
 def test_official_gazette_qualifiers_keep_a_distinct_identity():
     supplement = next(Report.extract_reports("47 O.G. Supp. 43"))
     issue = next(Report.extract_reports("49 O.G. No. 7, 2740"))

@@ -83,7 +83,13 @@ ReportOffg = PublisherStyle(
         """,
 )
 
-REPORT_STYLES = (ReportPhil, ReportSCRA, ReportOffg)
+ReportCA = PublisherStyle(
+    label="CA Rep. [2d]",
+    group_name="CA_PUB",
+    regex=r"(?P<CA_PUB>CA\s+Rep\.\s+\[2d\])",
+)
+
+REPORT_STYLES = (ReportPhil, ReportSCRA, ReportOffg, ReportCA)
 PUBLISHER_LABELS = tuple(style.label for style in REPORT_STYLES)
 PUBLISHER_GROUP_LABELS = tuple(
     (style.group_name, style.label) for style in REPORT_STYLES
