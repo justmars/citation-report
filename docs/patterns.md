@@ -23,7 +23,7 @@ Every report citation has a required volume, publisher, and first page.
 | Component | Capture group | Accepted form |
 | --- | --- | --- |
 | Volume | `volume` | An ASCII numeric volume, with the documented `-A` or `a` suffix where observed |
-| Publisher | `publisher` | A recognized `Phil.`, `SCRA`, or Official Gazette variant |
+| Publisher | `publisher` | A recognized `Phil.`, `SCRA`, `O.G.`, or `CA Rep. [2d]` form |
 | Page | `page` | The first page, optionally with the observed `a` or `-A` suffix |
 | Citation | `volpubpage` | The complete required three-part citation |
 | Date | `report_date` | An optional report date supplied by `citation-date` |
@@ -34,10 +34,12 @@ optional suffixes; pinpoints are not part of report identity.
 
 ## Publisher Variants
 
-The public normalized labels are `Phil.`, `SCRA`, and `O.G.`. The grammar
-accepts common source spellings including `Phil. Reports`, `S.C.R.A.`,
+The grammar accepts common source spellings including `Phil. Reports`, `S.C.R.A.`,
 `Off. Gaz.`, and `Off. Gazette` where their punctuation follows the observed
 forms.
+
+In `12 CA Rep. [2d] 670`, the publisher is `CA Rep. [2d]`. Both the period
+after `Rep` and the bracketed `[2d]` are required.
 
 Attached superscript and circled footnote markers are accepted as page
 boundaries but are never folded into the page number. Other OCR or Unicode
@@ -45,7 +47,7 @@ spelling variants are intentionally unsupported until they have a regression
 fixture.
 
 Use the documented named groups when embedding this pattern in a larger regex.
-The internal publisher-specific groups (`PHIL_PUB`, `SCRA_PUB`, and `OG_PUB`)
+The internal groups (`PHIL_PUB`, `SCRA_PUB`, `OG_PUB`, and `CA_PUB`)
 support label normalization and should not be used as a downstream API.
 
 ## Compose Safely

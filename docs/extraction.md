@@ -21,7 +21,7 @@ assert str(report.report_date) == "1949-01-01"
 
 | Field | Meaning |
 | --- | --- |
-| `publisher` | Normalized `Phil.`, `SCRA`, or `O.G.` label |
+| `publisher` | Normalized `Phil.`, `SCRA`, `O.G.`, or `CA Rep. [2d]` label |
 | `volume` | Captured report volume |
 | `page` | Captured first report page |
 | `report_date` | Optional `datetime.date` parsed from the report citation |

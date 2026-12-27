@@ -32,6 +32,9 @@ does not resolve a reporter citation to a decision or authenticate the source.
 | `SCRA` | Supreme Court Reports Annotated | Private reporter |
 | `O.G.` | Official Gazette | Official publication |
 
+The parser also recognizes `CA Rep. [2d]` as written in `12 CA Rep. [2d] 670`.
+The bracketed series marker is required and remains part of the publisher label.
+
 The grammar recognizes observed publisher variants, such as `Phil. Reports`
 and `Off. Gazette`, then normalizes them to these labels. A matched citation is
 always anchored by a volume, publisher, and page; a date and pinpoint material

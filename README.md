@@ -5,6 +5,7 @@
 `citation-report` provides regex patterns and structured extraction for
 Philippine Supreme Court report citations: Philippine Reports (`Phil.`),
 Supreme Court Reports Annotated (`SCRA`), and the Official Gazette (`O.G.`).
+It also recognizes the `CA Rep. [2d]` form found in `12 CA Rep. [2d] 670`.
 It is used with [citation-date](https://github.com/justmars/citation-date) in
 the [LawSQL dataset](https://lawsql.com).
 
